@@ -1,7 +1,6 @@
-<<<<<<< HEAD
 # Model Bench — Gemini vs Groq/Llama 3.3
 
-A side-by-side LLM evaluator: send one prompt, get responses from **Gemini 1.5 Flash** and **Llama 3.3 70B (via Groq)** in parallel, and compare latency, word count, and the actual output.
+A side-by-side LLM evaluator: send one prompt, get responses from **Gemini Flash (`gemini-flash-latest`)** and **Llama 3.3 70B (via Groq)** in parallel, and compare latency, word count, and the actual output.
 
 Built with Next.js 15 (App Router), TypeScript, and Tailwind CSS.
 
@@ -20,7 +19,9 @@ Most "AI projects" are a thin wrapper around a single LLM API. This one is diffe
 ## Setup
 
 ```bash
-npm install
+git clone https://github.com/Harshi115/ai-prompt-evaluator.git
+cd ai-prompt-evaluator
+npm ci
 cp .env.example .env.local
 ```
 
@@ -38,10 +39,9 @@ Open http://localhost:3000
 
 ## Deploy to Vercel
 
-1. Push this folder to a new GitHub repo
-2. Import it in Vercel
-3. Add `GEMINI_API_KEY` and `GROQ_API_KEY` as Environment Variables in the Vercel project settings
-4. Deploy
+1. Import this repository into Vercel
+2. Add `GEMINI_API_KEY` and `GROQ_API_KEY` as Environment Variables in the Vercel project settings
+3. Deploy
 
 ## Project structure
 
@@ -54,18 +54,10 @@ lib/
   providers.ts             → Gemini + Groq API wrappers, latency + word count logic
 ```
 
-## Possible extensions (good "v2" talking points in interviews)
+## Possible extensions
 
 - Add a third provider (e.g. Claude via Anthropic API) for a 3-way comparison
 - Score outputs with an LLM-as-judge for relevance/quality, not just speed
 - Save comparison history to a database (Postgres/Supabase) and show trends over time
 - Add streaming responses instead of waiting for the full completion
 
-## Resume bullet points (pick 1-2)
-
-- Built a full-stack LLM evaluation tool (Next.js 15, TypeScript) that runs concurrent API calls to Gemini and Groq/Llama 3.3, benchmarking latency and output length in real time
-- Designed an API layer with graceful degradation — partial provider failures don't break the UI, using isolated error handling per external call
-- Implemented a responsive comparison UI in Tailwind CSS with distinct visual states for loading, success, and per-provider error handling
-=======
-# ai-prompt-evaluator
->>>>>>> b181014d9cec3ed17f45ebcfcd3acd9e0d5da977
