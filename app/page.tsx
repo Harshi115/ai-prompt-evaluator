@@ -71,7 +71,7 @@ export default function Home() {
           <br />
           <span className="text-gemini">Gemini</span>
           <span className="text-white/30"> vs </span>
-          <span className="text-groq">Llama 3.3</span>
+          <span className="text-groq">Groq</span>
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-sm text-white/50">
           Send the same prompt to both models at the same time. Compare
@@ -130,7 +130,7 @@ export default function Home() {
                   p === "gemini" ? "text-gemini" : "text-groq"
                 }`}
               >
-                {p === "gemini" ? "GEMINI 1.5 FLASH" : "LLAMA 3.3 70B (GROQ)"}
+                {p === "gemini" ? "GEMINI" : "GROQ"}
               </p>
               <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-white/10">
                 <div
@@ -169,7 +169,7 @@ export default function Home() {
                         isGemini ? "text-gemini" : "text-groq"
                       }`}
                     >
-                      {isGemini ? "GEMINI 1.5 FLASH" : "LLAMA 3.3 70B (GROQ)"}
+                      {r.model}
                     </p>
                     {isWinner && (
                       <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-white/70">
@@ -223,7 +223,7 @@ export default function Home() {
 
           {!result.gemini.error && !result.groq.error && (
             <p className="mt-4 text-center text-[11px] text-white/30">
-              {winner === "gemini" ? "Gemini" : "Llama 3.3"} responded{" "}
+              {winner === "gemini" ? "Gemini" : "Groq"} responded{" "}
               {Math.abs(result.gemini.latencyMs - result.groq.latencyMs)}ms
               faster on this prompt.
             </p>
@@ -232,7 +232,7 @@ export default function Home() {
       )}
 
       <footer className="mx-auto mt-20 max-w-3xl text-center text-[11px] text-white/20">
-        Built with Next.js 15 · Gemini API · Groq (Llama 3.3) · not affiliated
+        Built with Next.js 15 · Gemini API · Groq · not affiliated
         with Google or Meta
       </footer>
     </main>

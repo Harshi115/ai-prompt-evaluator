@@ -1,6 +1,6 @@
-# Model Bench — Gemini vs Groq/Llama 3.3
+# Model Bench — Gemini vs Groq/GPT-OSS 20B
 
-A side-by-side LLM evaluator: send one prompt, get responses from **Gemini Flash (`gemini-flash-latest`)** and **Llama 3.3 70B (via Groq)** in parallel, and compare latency, word count, and the actual output.
+A side-by-side LLM evaluator: send one prompt, get responses from **Gemini Flash (`gemini-3.5-flash-lite`)** and **GPT-OSS 20B (via Groq)** in parallel, and compare latency, word count, and the actual output.
 
 Built with Next.js 15 (App Router), TypeScript, and Tailwind CSS.
 
